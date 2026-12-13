@@ -1,10 +1,21 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useGameStore } from './stores/game.js'
 import AppIcon from './components/AppIcon.vue'
+import IntroScreen from './components/IntroScreen.vue'
 
 const route = useRoute()
+
+// The welcome screen is shown once each time the app is opened (per browser session).
+const INTRO_KEY = 'carodenie:intro-seen'
+// Deep links (e.g. home-screen shortcuts to #/pravidla) skip it.
+const openedAtRoot = ['', '#', '#/'].includes(window.location.hash)
+const showIntro = ref(openedAtRoot && sessionStorage.getItem(INTRO_KEY) !== '1')
+function enterApp() {
+  sessionStorage.setItem(INTRO_KEY, '1')
+  showIntro.value = false
+}
 const logo = import.meta.env.BASE_URL + 'favicon.svg'
 const game = useGameStore()
 
@@ -21,6 +32,8 @@ const tabs = computed(() => [
 </script>
 
 <template>
+  <IntroScreen v-if="showIntro" @enter="enterApp" />
+
   <header class="app-header">
     <RouterLink to="/" class="brand" aria-label="Čarodenie – úvod">
       <img :src="logo" alt="" width="34" height="34" />

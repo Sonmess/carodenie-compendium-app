@@ -1,4 +1,5 @@
 <script setup>
+import InstallCard from '../components/InstallCard.vue'
 import { ref, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useGameStore, PLAYER_COLORS } from '../stores/game.js'
@@ -59,6 +60,7 @@ const currentSummary = computed(() => {
 
 <template>
   <section class="view">
+    <InstallCard />
     <div v-if="game.current" class="card resume-card">
       <h2>Rozohraná hra</h2>
       <p class="muted">{{ currentSummary }}</p>

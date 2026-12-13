@@ -1350,3 +1350,9 @@ mark {
 @media (prefers-reduced-motion: reduce) {
   .results-hero .hero-crown, .podium .place-1 { animation: none; }
 }
+
+.btn-small {
+  padding: 8px 16px;
+  min-height: 0;
+  font-size: 0.95rem;
+}

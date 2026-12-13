@@ -35,3 +35,11 @@ Lokálne sa používa base `/carodenie-compedium-app/`; iný sa dá nastaviť ce
 - Stupnica bodov za nástroje: 1 / 3 / 6 / 10 / 15 za 1–5 rôznych druhov.
 - Body za zvieratá sa zadávajú priamo (max. 25), podľa stupnice na zadnej strane karty klanu.
 - Pravidlá v appke sú vlastné zhrnutie, nie kópia oficiálnych pravidiel. Pri nejasnostiach platia oficiálne pravidlá ALBI.
+
+## Inštalácia ako appka (PWA)
+
+- **Android (Chrome):** na obrazovke Nová hra sa ukáže tlačidlo *Nainštalovať*, prípadne menu ⋮ → *Pridať na plochu*.
+- **iPhone (Safari):** Zdieľať → *Pridať na plochu*. Appka zobrazí krátky návod.
+
+iOS úvodné obrazovky (`public/splash`) sa generujú skriptom `node scripts/generate-splash.cjs`,
+ktorý zároveň zapíše odkazy do `index.html`. Screenshoty pre inštalačný dialóg sú v `public/screenshots`.

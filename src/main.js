@@ -1,4 +1,6 @@
 import { createApp } from 'vue'
+// Imported first so the install prompt event is captured as early as possible.
+import './install.js'
 import { createPinia } from 'pinia'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
@@ -17,7 +19,7 @@ import HistoryView from './views/HistoryView.vue'
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', name: 'new', component: NewGameView, meta: { tab: 'game' } },
+    { path: '/', name: 'new', component: NewGameView, alias: '/hra', meta: { tab: 'game' } },
     { path: '/priprava', name: 'setup', component: SetupView, meta: { tab: 'game', needsGame: true } },
     { path: '/body', name: 'score', component: ScoreView, meta: { tab: 'game', needsGame: true } },
     { path: '/vysledky/:id', name: 'results', component: ResultsView, meta: { tab: 'game' } },
