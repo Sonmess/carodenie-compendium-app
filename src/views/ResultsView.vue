@@ -1,9 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHistoryStore } from '../stores/history.js'
 import { CATEGORIES, getDifficulty } from '../data/scoring.js'
 import AppIcon from '../components/AppIcon.vue'
+import ConfettiBurst from '../components/ConfettiBurst.vue'
+import { playFanfare, playDefeat, isSoundOn, setSoundOn, unlockAudio } from '../celebration.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -47,6 +49,37 @@ const dateLabel = computed(() =>
   game.value ? new Date(game.value.finishedAt).toLocaleString('sk-SK', { dateStyle: 'medium', timeStyle: 'short' }) : '',
 )
 
+const confetti = ref(null)
+const soundOn = ref(isSoundOn())
+
+/** Ostara won (solo, sole winner) – no confetti, just a sad tune. */
+const ostaraWon = computed(
+  () => game.value?.mode === 'solo' && winners.value.length === 1 && winners.value[0].player.isOstara,
+)
+
+function celebrate() {
+  if (ostaraWon.value) {
+    playDefeat()
+    return
+  }
+  confetti.value?.fire()
+  playFanfare()
+}
+
+function toggleSound() {
+  soundOn.value = !soundOn.value
+  setSoundOn(soundOn.value)
+  if (soundOn.value) unlockAudio()
+}
+
+onMounted(() => {
+  // Celebrate only right after finishing a game, not when reopening it from history.
+  if (game.value && window.history.state?.celebrate) {
+    window.history.replaceState({ ...window.history.state, celebrate: false }, '')
+    setTimeout(celebrate, 250)
+  }
+})
+
 function playAgain() {
   const names = game.value.players.filter((p) => !p.isOstara).map((p) => p.name)
   router.push({ name: 'new', query: { names: names.join('|'), animals: game.value.animals ? '1' : undefined } })
@@ -55,7 +88,17 @@ function playAgain() {
 
 <template>
   <section v-if="game" class="view">
-    <div class="card results-hero">
+    <ConfettiBurst ref="confetti" />
+    <div class="card results-hero" :class="{ 'is-defeat': ostaraWon }">
+      <button
+        class="sound-toggle"
+        type="button"
+        :aria-pressed="soundOn"
+        :title="soundOn ? 'Vypnúť zvuk' : 'Zapnúť zvuk'"
+        @click="toggleSound"
+      >
+        {{ soundOn ? '🔊' : '🔇' }}
+      </button>
       <AppIcon name="crown" :size="40" class="hero-crown" />
       <h1 class="view-title">{{ headline }}</h1>
       <p class="muted small">
@@ -104,6 +147,7 @@ function playAgain() {
 
     <div class="btn-row">
       <button class="btn btn-primary" type="button" @click="playAgain">Nová hra s rovnakými hráčmi</button>
+      <button v-if="!ostaraWon" class="btn" type="button" @click="celebrate">Osláviť znova ✨</button>
       <RouterLink class="btn" :to="{ name: 'history' }">História</RouterLink>
     </div>
   </section>

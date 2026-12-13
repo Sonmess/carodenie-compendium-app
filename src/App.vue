@@ -25,7 +25,6 @@ const tabs = computed(() => [
     <RouterLink to="/" class="brand" aria-label="Čarodenie – úvod">
       <img :src="logo" alt="" width="34" height="34" />
       <span class="brand-title">Čarodenie</span>
-      <span class="brand-sub">compendium</span>
     </RouterLink>
   </header>
 

@@ -7,6 +7,7 @@ import { activeCategories, getDifficulty } from '../data/scoring.js'
 import { SOLO_ROUNDS, SOLO_STAGE_LENGTH, soloStage } from '../data/setup.js'
 import ScoreInput from '../components/ScoreInput.vue'
 import AppIcon from '../components/AppIcon.vue'
+import { unlockAudio } from '../celebration.js'
 
 const router = useRouter()
 const game = useGameStore()
@@ -37,10 +38,12 @@ const roundInStage = computed(() => ((g.value.round - 1) % SOLO_STAGE_LENGTH) + 
 const shuffleNow = computed(() => g.value.round > 1 && roundInStage.value === 1)
 
 function finish() {
+  // Unlock audio while we still have the user's tap, so the results screen can play the fanfare.
+  unlockAudio()
   if (!confirm('Ukončiť hru a uložiť výsledky do histórie?')) return
   const finished = game.finishGame()
   history.add(finished)
-  router.replace({ name: 'results', params: { id: finished.id } })
+  router.replace({ name: 'results', params: { id: finished.id }, state: { celebrate: true } })
 }
 </script>
 
@@ -82,7 +85,7 @@ function finish() {
           Sólo hra končí po 15. kole. Obtiažnosť: {{ getDifficulty(g.difficulty).name }}.
         </template>
         <template v-else>
-          Hra končí, keď niekto splní predposledný cieľ alebo sa minie balíček – potom dohrajte kolo.
+          Keď niekto získa predposledný cieľ alebo sa minie balíček, dohrajte aktuálne kolo a ešte jedno ďalšie.
         </template>
       </p>
 
@@ -123,7 +126,9 @@ function finish() {
           :key="`${selected.id}-${c.id}`"
           :category="c"
           :model-value="g.scores[selected.id]?.[c.id] ?? 0"
+          :cards="game.cardsOf(selected.id, c.id)"
           @update:model-value="game.setScore(selected.id, c.id, $event)"
+          @update:cards="game.setCards(selected.id, c.id, $event)"
         />
 
         <div class="player-total">

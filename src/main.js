@@ -3,6 +3,8 @@ import { createPinia } from 'pinia'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import { useGameStore } from './stores/game.js'
+import '@fontsource/almendra/400.css'
+import '@fontsource/almendra/700.css'
 import './style.css'
 
 import NewGameView from './views/NewGameView.vue'

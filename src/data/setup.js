@@ -3,8 +3,8 @@
 /** Goal tokens by player count: [hard, easy]. */
 export const GOALS_BY_PLAYERS = {
   2: { hard: 3, easy: 2 },
-  3: { hard: 2, easy: 4 },
-  4: { hard: 3, easy: 4 },
+  3: { hard: 4, easy: 2 },
+  4: { hard: 4, easy: 3 },
   5: { hard: 4, easy: 4 },
 }
 
@@ -65,11 +65,11 @@ export function multiplayerSteps({ playerCount, animals, longGame, firstPlayer }
     animals
       ? {
           title: 'Variant so zvieratami',
-          text: 'Môžete použiť aj strany žetónov so zvieratami. Odporúča sa pridať jeden alebo dva ciele so zvieratami.',
+          text: 'Strany žetónov so zvieratami môžete použiť. Odporúča sa pridať jeden alebo dva ciele so zvieratami nad uvedený počet.',
         }
       : {
           title: 'Bez zvierat',
-          text: 'Strany žetónov cieľov so zvieratami úplne vynechajte.',
+          text: 'Strany žetónov cieľov so zvieratami úplne vynechajte (odporúča sa pri prvej hre).',
         },
   )
   return steps
@@ -107,7 +107,7 @@ export function soloSteps({ animals, difficulty }) {
         },
     {
       title: 'Priebeh',
-      text: 'Hrá sa 15 kôl v troch etapách po 5 kolách. Ostara hrá prvá. Po každej etape zamiešajte všetky jej žetóny a vytvorte nový stĺpik.',
+      text: 'Hrá sa 15 kôl v troch etapách po 5 kolách. Ostara hrá prvá. Jej čarodejnice kladte vedľa seba – všetky sú aktívne. Po každej etape zamiešajte všetky jej žetóny a vytvorte nový stĺpik.',
     },
   ]
 }

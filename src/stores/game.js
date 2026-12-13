@@ -51,6 +51,7 @@ export const useGameStore = defineStore('game', () => {
       // In the solo game Ostara always plays first.
       firstPlayerId: solo ? players[1].id : null,
       round: 1,
+      cards: {},
       scores,
     }
     return current.value
@@ -68,10 +69,26 @@ export const useGameStore = defineStore('game', () => {
     if (current.value) current.value.firstPlayerId = id
   }
 
+  /** Set a category total directly. Drops any per-card values for it. */
   function setScore(playerId, categoryId, value) {
     if (!current.value) return
     const entry = (current.value.scores[playerId] ??= {})
     entry[categoryId] = value
+    const cards = current.value.cards?.[playerId]
+    if (cards) delete cards[categoryId]
+  }
+
+  /** Per-card values of a category (e.g. [5, 4, 7, 3]); the total is their sum. */
+  function setCards(playerId, categoryId, values) {
+    if (!current.value) return
+    const cards = ((current.value.cards ??= {})[playerId] ??= {})
+    cards[categoryId] = values
+    const entry = (current.value.scores[playerId] ??= {})
+    entry[categoryId] = values.reduce((sum, v) => sum + v, 0)
+  }
+
+  function cardsOf(playerId, categoryId) {
+    return current.value?.cards?.[playerId]?.[categoryId] ?? []
   }
 
   function setRound(round) {
@@ -120,6 +137,8 @@ export const useGameStore = defineStore('game', () => {
     drawFirstPlayer,
     setFirstPlayer,
     setScore,
+    setCards,
+    cardsOf,
     setRound,
     finishGame,
     abandon,

@@ -17,8 +17,9 @@ describe('categoryPoints', () => {
     expect(categoryPoints(cat('resources'), 3)).toBe(3)
     expect(categoryPoints(cat('resources'), 7)).toBe(5)
   })
-  it('caps animals at 25', () => {
-    expect(categoryPoints(cat('animals'), 30)).toBe(25)
+  it('scores different animals on the 3/7/12/18/25 scale', () => {
+    expect([0, 1, 2, 3, 4, 5].map((n) => categoryPoints(cat('animals'), n))).toEqual([0, 3, 7, 12, 18, 25])
+    expect(categoryPoints(cat('animals'), 9)).toBe(25)
   })
 })
 
@@ -42,8 +43,8 @@ describe('scorePlayer', () => {
     expect(r.total).toBe(61)
   })
   it('ignores animals when the variant is off', () => {
-    expect(scorePlayer({ elixirs: 5, animals: 10 }).total).toBe(5)
-    expect(scorePlayer({ elixirs: 5, animals: 10 }, { animals: true }).total).toBe(15)
+    expect(scorePlayer({ elixirs: 5, animals: 2 }).total).toBe(5)
+    expect(scorePlayer({ elixirs: 5, animals: 2 }, { animals: true }).total).toBe(12)
   })
   it('ignores tools for Ostara', () => {
     expect(scorePlayer({ elixirs: 5, tools: 5 }, { isOstara: true }).total).toBe(5)
@@ -65,8 +66,8 @@ describe('rankPlayers', () => {
 describe('setup', () => {
   it('lays out goals by player count', () => {
     expect(goalsFor(5)).toEqual({ hard: 4, easy: 4, total: 8 })
-    expect(goalsFor(4)).toEqual({ hard: 3, easy: 4, total: 7 })
-    expect(goalsFor(3)).toEqual({ hard: 2, easy: 4, total: 6 })
+    expect(goalsFor(4)).toEqual({ hard: 4, easy: 3, total: 7 })
+    expect(goalsFor(3)).toEqual({ hard: 4, easy: 2, total: 6 })
     expect(goalsFor(2)).toEqual({ hard: 3, easy: 2, total: 5 })
     expect(goalsFor(2, { longGame: true })).toEqual({ hard: 4, easy: 2, total: 6 })
   })

@@ -39,21 +39,27 @@ export const RULES = [
         <li>Pod plán vyložte žetóny cieľov s náhodnou stranou – svetlá strana je jednoduchá, tmavá ťažká:
           <ul>
             <li>5 hráčov: 8 cieľov (4 ťažké, 4 jednoduché)</li>
-            <li>4 hráči: 7 cieľov (3 ťažké, 4 jednoduché)</li>
-            <li>3 hráči: 6 cieľov (2 ťažké, 4 jednoduché)</li>
+            <li>4 hráči: 7 cieľov (4 ťažké, 3 jednoduché)*</li>
+            <li>3 hráči: 6 cieľov (4 ťažké, 2 jednoduché)</li>
             <li>2 hráči: 5 cieľov (3 ťažké, 2 jednoduché)</li>
           </ul>
+          <p class="rule-note">* Slovenské pravidlá tu uvádzajú „5 ťažkých a 3 jednoduché“, čo nedáva
+          súčet 7. Hodnota je podľa pôvodných českých pravidiel.</p>
         </li>
       </ol>
-      <p>Ak nehráte variant so zvieratami, strany cieľov so zvieratami vynechajte. Na dlhšiu hru
-      pridajte jeden ťažký cieľ navyše.</p>`,
+      <p>Ak hráte prvýkrát, strany žetónov so zvieratami úplne vynechajte – patria k
+      <a href="#zvierata">variantu so zvieratami</a>. Na dlhšiu hru sa odporúča pridať jeden
+      ťažký cieľ navyše; s počtami cieľov môžete aj experimentovať.</p>`,
   },
   {
     id: 'priebeh',
     title: 'Priebeh a cieľ hry',
     body: `
-      <p>Hráči sa striedajú v smere hodinových ručičiek. Cieľom je mať na konci čo najviac víťazných
-      bodov za čarodejnice v klane, uvarené elixíry a magické nástroje.</p>
+      <p>Hráči sa striedajú v smere hodinových ručičiek, kým niekto nesplní predposledný cieľ
+      alebo sa neminie balíček čarodejníc či elixírov – vtedy sa spustí
+      <a href="#ciele">koniec hry</a>.</p>
+      <p>Cieľom je mať na konci čo najviac víťazných bodov za čarodejnice v klane, uvarené elixíry
+      a magické nástroje. Keď čarodejnica uvarí elixír, ona aj elixír sa stanú súčasťou vášho klanu.</p>
       <p>Na svojom ťahu vykonáte <strong>jednu</strong> z dvoch akcií: <a href="#zber">Zber</a>
       alebo <a href="#odpocinok">Odpočinok</a>. Po Zbere môžete navyše uvariť jeden elixír.</p>`,
   },
@@ -88,8 +94,8 @@ export const RULES = [
       a pri nich čísla – akčné body. Musíte využiť všetky. Postupujte zhora nadol. Za každý akčný
       bod si v danej lokácii vezmete jedno z:</p>
       <ul>
-        <li><strong>Surovina</strong> – jeden žetón suroviny z lokácie.</li>
-        <li><strong>Elixír</strong> – kartu elixíru, ktorú položíte pred seba.</li>
+        <li><strong>Surovina</strong> – jeden z troch žetónov surovín v lokácii.</li>
+        <li><strong>Elixír</strong> – kartu elixíru, ktorú položíte pred seba (vpravo od karty klanu).</li>
         <li><strong>Nástroj</strong> – kartu elixíru otočenú na stranu s nástrojom.</li>
         <li><strong>Čarodejnica</strong> – kartu čarodejnice, ktorú si vezmete do ruky.</li>
         <li><strong>Zviera</strong> – kartu čarodejnice otočenú na stranu so zvieraťom (len variant).</li>
@@ -110,7 +116,9 @@ export const RULES = [
       <strong>Na konci ťahu najviac jeden elixír.</strong></p>
       <ul>
         <li>Použité suroviny vráťte do vrecka.</li>
-        <li>Elixír aj čarodejnica, ktorá ho uvarila, sa presunú do klanu (napravo od karty klanu).</li>
+        <li>Elixír aj čarodejnica, ktorá ho uvarila, sa presunú do klanu – <strong>vľavo</strong> od karty
+        klanu. Vpravo ostávajú elixíry, ktoré ešte len čakajú na uvarenie.</li>
+        <li>Ak elixír potreboval nástroj, presuňte do klanu aj tento nástroj.</li>
         <li>Po uvarení skontrolujte, či ste nesplnili niektorý cieľ.</li>
         <li>Čarodejnica v klane už nemôže ísť na Zber – v klane zostáva do konca hry.</li>
         <li><strong>Novicky elixíry nevaria</strong> – najprv musia dorásť.</li>
@@ -144,11 +152,11 @@ export const RULES = [
     id: 'odpocinok',
     title: 'Akcia Odpočinok',
     body: `
-      <p>Odpočinok zvolíte, keď nechcete hrať ďalšiu čarodejnicu. Ak v ruke žiadnu nemáte,
-      musíte odpočívať.</p>
+      <p>Odpočinok zvolíte, keď už nechcete hrať ďalšiu čarodejnicu z ruky a aspoň jednu máte
+      zahranú. Ak v ruke žiadnu čarodejnicu nemáte, odpočívať musíte.</p>
       <ol>
         <li>Vezmite si do ruky všetky zahrané čarodejnice, ktoré nie sú v klane.</li>
-        <li>Z plánu si vezmite jednu ľubovoľnú surovinu.</li>
+        <li>Z plánu si vezmite <strong>dve</strong> ľubovoľné suroviny.</li>
       </ol>
       <p>Novicky sa pri Odpočinku vždy vracajú do ruky, lebo sa nemôžu stať súčasťou klanu.</p>`,
   },
@@ -156,15 +164,18 @@ export const RULES = [
     id: 'ciele',
     title: 'Žetóny cieľov a koniec hry',
     body: `
-      <p>Žetóny cieľov určujú, čo treba získať do klanu – napr. konkrétnu čarodejnicu či elixír,
-      nástroj, alebo karty rôznych farieb (podľa farebnej vlajky). Kto ako prvý splní podmienku,
+      <p>V hre je 15 žetónov cieľov a v každej partii sa použije iná kombinácia. Určujú, čo treba
+      získať do klanu – konkrétne nástroje alebo elixíry a čarodejnice určitej farby (pomôže
+      farebná vlajka). Každý žetón má svetlú jednoduchú a tmavú ťažkú stranu. Kto ako prvý splní podmienku,
       ihneď si žetón vezme a na konci hry ho započíta. Nikto iný už body z neho nezíska.</p>
       <h4>Koniec hry</h4>
       <ul>
-        <li>Keď niekto splní <strong>predposledný</strong> cieľ, dohrá sa aktuálne kolo, aby mali
-        všetci rovnako ťahov. Posledný cieľ sa dá stále splniť.</li>
-        <li>Ak sa skôr minie balíček čarodejníc alebo elixírov, koniec nastane tiež – dohrajte kolo.
-        Môžete použiť karty odložené na začiatku do škatule.</li>
+        <li>Keď niekto získa <strong>predposledný</strong> cieľ, spustí sa koniec hry. Dohrajte
+        aktuálne kolo <strong>a potom ešte jedno ďalšie</strong>. Potom spočítajte body.
+        Posledný cieľ sa dá stále splniť.</li>
+        <li>Ak sa balíček čarodejníc alebo elixírov minie skôr, než niekto splní predposledný cieľ,
+        hra sa končí rovnako: dohrajte aktuálne kolo a ešte jedno ďalšie. Na zvyšok hry použite
+        karty odložené na začiatku do škatule.</li>
       </ul>`,
   },
   {
@@ -177,7 +188,7 @@ export const RULES = [
         <li>Rôzne nástroje v klane – max. 15 bodov za 5 druhov</li>
         <li>Získané žetóny cieľov</li>
         <li>1 bod za každú rôznu surovinu, ktorá vám zostala – max. 5 bodov</li>
-        <li>Zvieratá v klane (len variant) – max. 25 bodov za 5 rôznych zvierat</li>
+        <li>Rôzne zvieratá v klane (len variant) – 3 / 7 / 12 / 18 / 25 bodov za 1–5 druhov</li>
       </ol>
       <p>Tip: rovnaké typy kariet si ukladajte do stĺpikov, ľahšie sa to spočíta.
       Body zapíšete v appke v záložke <strong>Hra</strong>.</p>`,
@@ -186,26 +197,34 @@ export const RULES = [
     id: 'zvierata',
     title: 'Variant so zvieratami',
     body: `
-      <p>Každá čarodejnica má na zadnej strane zviera. Pri Zbere môžete kartu čarodejnice vziať
-      ako zviera a položiť ju pred seba rubom hore.</p>
+      <p>Vyskúšajte ho, keď už hru dobre poznáte. Každá čarodejnica má na zadnej strane zviera.
+      Pri Zbere môžete kartu čarodejnice vziať ako zviera a položiť ju pred seba rubom hore.</p>
       <p>Ak na konci ťahu nevaríte elixír, máte aktívnu čarodejnicu a potrebnú surovinu, môžete
       získať jedno zviera do klanu – každé zviera stojí jednu konkrétnu surovinu.</p>
       <ul>
         <li>V klane nesmiete mať dve rovnaké zvieratá.</li>
-        <li>Za 5 rôznych zvierat získate na konci až 25 bodov – stupnicu nájdete na zadnej strane karty klanu.</li>
-        <li>Novicky zvieratá krotiť nedokážu.</li>
-        <li>K variantu patria aj ciele so zvieratami – odporúča sa pridať jeden alebo dva.</li>
+        <li>Body za rôzne zvieratá v klane (súhrn je na zadnej strane karty klanu):
+          <table class="mini-table">
+            <tr><th>Rôznych zvierat</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><th>Body</th><td>3</td><td>7</td><td>12</td><td>18</td><td>25</td></tr>
+          </table>
+        </li>
+        <li>Novicky zvieratá krotiť nedokážu – to vedia len čarodejnice, ktoré sa môžu stať súčasťou klanu.</li>
+        <li>K variantu patria aj ciele so zvieratami – môžete ich pridať kedykoľvek. Zvieratá sa
+        získavajú pomerne ľahko, preto sa odporúča pridať jeden alebo dva ciele so zvieratami
+        nad bežný počet cieľov.</li>
       </ul>`,
   },
   {
     id: 'solo',
     title: 'Sólo hra',
     body: `
-      <p>Hráte proti Ostare. Hra trvá <strong>15 kôl</strong> v troch etapách po 5 kolách.
-      Ostara hrá prvá. V jej ťahu otočte vrchný žetón z jej stĺpika a vyhodnoťte ho. Ostara vždy
+      <p>Hráte proti mocnej čarodejnici Ostare a striedate sa s ňou ako pri hre dvoch hráčov.
+      Hra trvá presne <strong>15 kôl</strong> v troch etapách po 5 kolách. Ostara hrá prvá. V jej ťahu otočte vrchný žetón z jej stĺpika a vyhodnoťte ho. Ostara vždy
       robí Zber a keď má všetko potrebné, uvarí elixír. Nástroje nepotrebuje, chýbajúcu surovinu
       môže zaplatiť dvoma rovnakými.</p>
-      <p>Po piatich kolách zamiešajte všetky Ostarine žetóny a vytvorte nový stĺpik.</p>
+      <p>Po piatich kolách zamiešajte všetky Ostarine žetóny a vytvorte nový stĺpik na ďalšiu
+      etapu. Ostarine čarodejnice kladte vedľa seba – <strong>všetky sú aktívne</strong>.</p>
       <h4>Príprava</h4>
       <p>Ostarina karta klanu, pod ňou stĺpik jej žetónov, jeden náhodný štartovací elixír.
       Ciele zoraďte od jednoduchých po ťažké zľava doprava. Bez zvierat vráťte dva Ostarine
@@ -214,16 +233,18 @@ export const RULES = [
       <ul>
         <li>čarodejnicu alebo elixír – to, čoho má menej (pri rovnosti to, čo je v riadku prvé),</li>
         <li>čarodejnicu aj elixír,</li>
-        <li>zviera (len variant) – ak už takéto zviera má, vezme suroviny,</li>
-        <li>jednu alebo dve suroviny.</li>
+        <li>zviera (len variant) – vždy prvé zviera zhora, ktoré dá priamo do klanu; ak už má
+        všetky zvieratá z ponuky, vezme namiesto neho suroviny,</li>
+        <li>jednu alebo dve suroviny – samostatne alebo spolu s kartami.</li>
       </ul>
       <h4>Ako vyberá (ďalšie riadky v poradí priority)</h4>
       <ol>
         <li>kartu, ktorá jej pomôže splniť cieľ,</li>
         <li>kartu, ktorej vlajka sedí s kartou opačného typu, ktorú už má,</li>
         <li>kartu s najvyššími bodmi,</li>
-        <li>inak prvú vec zhora.</li>
+        <li>keď kritériá nestačia, vezme prvú vec zhora (pri surovinách prvú v riadku).</li>
       </ol>
+      <p>Ciele plní vždy zľava doprava, od jednoduchých po ťažké.</p>
       <h4>Suroviny zbiera pre elixír</h4>
       <ol>
         <li>ku ktorému má čarodejnicu s rovnakou vlajkou,</li>
@@ -234,9 +255,11 @@ export const RULES = [
       <h4>Obtiažnosť</h4>
       <ul>
         <li><strong>Nová učnica</strong> – Ostara vôbec neplní ciele.</li>
-        <li><strong>Skúsená čarodejnica</strong> – hrá sa s tromi ťažkými cieľmi.</li>
+        <li><strong>Skúsená čarodejnica</strong> – hrá sa s piatimi ťažkými cieľmi.</li>
         <li><strong>Veľmajsterka klanu</strong> – hrá sa s piatimi ťažkými cieľmi.</li>
       </ul>
+      <p class="rule-note">Oficiálne pravidlá (slovenské aj české) uvádzajú pri oboch vyšších
+      obtiažnostiach rovnako päť ťažkých cieľov.</p>
       <p>Ciele nesplnené do konca hry získa Ostara.</p>
       <h4>Koniec a bodovanie</h4>
       <p>Po 15 kolách spočítajte body ako obvykle. Ostara boduje čarodejnice, elixíry a zvyšné

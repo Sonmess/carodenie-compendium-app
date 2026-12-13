@@ -115,7 +115,7 @@ function choose(p) {
           </label>
         </li>
       </ol>
-      <RouterLink class="text-link small" :to="{ name: 'rules', hash: '#priprava' }">Celá príprava v pravidlách →</RouterLink>
+      <p class="center"><RouterLink class="text-link small" :to="{ name: 'rules', hash: '#priprava' }">Celá príprava v pravidlách</RouterLink></p>
     </div>
 
     <button class="btn btn-primary btn-block" type="button" @click="router.push({ name: 'score' })">

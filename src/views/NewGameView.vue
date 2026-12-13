@@ -128,7 +128,7 @@ const currentSummary = computed(() => {
           <span class="toggle-track"><span class="toggle-thumb"></span></span>
           <span>
             <strong>Variant so zvieratami</strong>
-            <span class="muted small">Pridá bodovanie za zvieratá (max. 25 b).</span>
+            <span class="muted small">Pridá bodovanie za rôzne zvieratá (až 25 b).</span>
           </span>
         </label>
         <label v-if="!isSolo" class="toggle">
